@@ -29,16 +29,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <body className="min-h-full flex flex-col">
-           <Toaster position="top-right" />
-          <ThemeProvider
+        <ThemeProvider
             attribute="class"
             defaultTheme="system"
             enableSystem
             disableTransitionOnChange
           >
-            <Toaster position="top-right" />
-            {children}
-          </ThemeProvider>
+        <Toaster position="top-center" />
+        {children}
+        </ThemeProvider>
       </body>
     </html>
   );

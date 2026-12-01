@@ -1,123 +1,95 @@
-
-"use client";
-
-import { useState } from "react";
-
+"use client"
+import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
   CardContent,
   CardFooter,
 } from "@/components/ui/card";
-
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import toast from "react-hot-toast";
-import axios from "axios";
+import { Label } from "@/components/ui/label";
 import api from "@/lib/api";
+import axios from "axios";
+import { useState } from "react";
+import toast from "react-hot-toast";
 
 export default function Home() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
 
-  async function handleLogin() {
-    try {
-      const response = await api.post("/api/auth", {
-        email: email,
-        password: password,
-      });
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
 
-      toast.success("Login successful!");
-      window.location.href = "/dashboard"; // Redirect to dashboard after successful login
+  async function handleLogin(){
+    
+  // const response = await axios.post("http://localhost:3000/api/auth",
+  //     {
+  //       email : email,
+  //       password : password
+  //     }
+  //   )
 
-    } catch (error) {
-      console.error("Login error:", error);
+
+    const response = await api.post("/api/auth",
+        {
+          email : email,
+          password : password
+        }
+        
+    )
+
+    if(response.data.role === "ADMIN"){
+
+      window.location.href = "/dashboard"
+
+    }else{
+
+      toast.error("You are not authorized to access this page")
+
     }
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
+        <Card className="w-[400px]">
+          <CardContent className="flex flex-col gap-6">
+            <div className="grid gap-2">
+              <Label htmlFor="email-spacing">Email</Label>
+              <Input
+                id="email-spacing"
+                type="email"
+                placeholder="m@example.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
 
-      <div className="mx-auto grid w-full max-w-sm gap-4">
-
-        {/* Login Card */}
-        <Card>
-
-          {/* <CardHeader>
-            <CardTitle>Login to your account</CardTitle>
-
-            <CardDescription>
-              Enter your email below to login to your account
-            </CardDescription>
-          </CardHeader> */}
-
-          {/* <form onSubmit={handleLogin}> */}
-
-            <CardContent>
-              <div className="flex flex-col gap-6">
-
-                {/* Email */}
-                <div className="grid gap-2">
-                  <Label htmlFor="email-spacing">
-                    Email
-                  </Label>
-
-                  <Input
-                    id="email-spacing"
-                    type="email"
-                    placeholder="m@example.com"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-
-                {/* Password */}
-                <div className="grid gap-2">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="password-spacing">
-                      Password
-                    </Label>
-
-                    <a
-                      href="/forgot-password"
-                      className="text-sm underline-offset-4 hover:underline"
-                    >
-                      Forgot your password?
-                    </a>
-                  </div>
-
-                  <Input
-                    id="password-spacing"
-                    type="password"
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                  />
-                </div>
-
+            <div className="grid gap-2">
+              <div className="flex items-center">
+                <Label htmlFor="password-spacing">Password</Label>
+                <a
+                  href="#"
+                  className="ml-auto inline-block text-sm underline-offset-4 hover:underline"
+                >
+                  Forgot your password?
+                </a>
               </div>
-            </CardContent>
+              <Input 
+                id="password-spacing" 
+                type="password" 
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+          </CardContent>
 
-            <CardFooter className="mt-2 flex-col gap-2">
-
-              <Button
-                type="button"
-                className="w-full"
-                onClick={handleLogin}
-              >
-                Login
-              </Button>
-
-            </CardFooter>
-
-          {/* </form> */}
-
+          <CardFooter className="flex-col gap-2">
+            <Button type="submit" className="w-full"
+              onClick={handleLogin}
+            >
+              Login
+            </Button>
+          </CardFooter>
         </Card>
-      </div>
     </div>
   );
 }
